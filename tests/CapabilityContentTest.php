@@ -5,7 +5,9 @@ declare(strict_types=1);
 use Deegitalbe\TrustupIoNotificationsContracts\Data\EmailContent;
 use Deegitalbe\TrustupIoNotificationsContracts\Data\EmailSender;
 use Deegitalbe\TrustupIoNotificationsContracts\Data\PushContent;
+use Deegitalbe\TrustupIoNotificationsContracts\Data\PushDelivery;
 use Deegitalbe\TrustupIoNotificationsContracts\Data\SmsContent;
+use Deegitalbe\TrustupIoNotificationsContracts\Enums\PushCategory;
 use Deegitalbe\TrustupIoNotificationsContracts\Enums\SenderRole;
 use Deegitalbe\TrustupIoNotificationsContracts\Exceptions\InvalidNotificationDataException;
 
@@ -59,4 +61,20 @@ it('creates an EmailSender with a role and a display name', function (): void {
 
     expect($sender->role)->toBe(SenderRole::CreditControl)
         ->and($sender->name)->toBe('TrustUp');
+});
+
+it('creates a default PushDelivery with no category and no keys', function (): void {
+    $delivery = new PushDelivery;
+
+    expect($delivery->category)->toBe(PushCategory::Default)
+        ->and($delivery->replaceKey)->toBeNull()
+        ->and($delivery->groupKey)->toBeNull();
+});
+
+it('creates a PushDelivery with a category and both keys', function (): void {
+    $delivery = new PushDelivery(PushCategory::Messages, 'chat:cg_1a2b3c', 'chat:cg_1a2b3c');
+
+    expect($delivery->category)->toBe(PushCategory::Messages)
+        ->and($delivery->replaceKey)->toBe('chat:cg_1a2b3c')
+        ->and($delivery->groupKey)->toBe('chat:cg_1a2b3c');
 });

@@ -134,10 +134,13 @@ Same model as SMS: title and body translated service-side.
 | `pushTitle(): string` | `__("{pushTranslationKey}.title", pushTitleTranslationParams())` | custom title |
 | `pushBody(): string` | `__("{pushTranslationKey}.body", pushBodyTranslationParams())` | custom body |
 | `pushData(): array` | `$this->toArray()` | change the data payload sent to the device |
+| `pushDelivery(): PushDelivery` | `new PushDelivery` (no category, no keys) | file the push under a category and name its replace and group keys |
 | `pushTranslationKey(): string` | `notifications.{slug}.push` | another key |
 | `pushTitleTranslationParams()` / `pushBodyTranslationParams()` | `$this->toArray()` | change placeholders |
 
 `PushContent` wraps `public string $title, public string $body, public array $data` and rejects an empty title or body.
+
+`PushDelivery` wraps `public PushCategory $category = PushCategory::Default, public ?string $replaceKey = null, public ?string $groupKey = null`. The contract only names the category (`Default`, `Messages`, `Demands`); each source maps it to its app's Android channel in the service configuration. A push with the default category is sent without Android or APNs options. Otherwise the service sends it at Android high priority, replaces a previous push with the same `replaceKey` and groups iOS pushes by `groupKey`. A category without a configured channel is delivered on the default channel and reported.
 
 ## Translations (SMS and Push only)
 

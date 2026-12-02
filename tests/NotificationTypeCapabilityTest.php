@@ -61,16 +61,16 @@ it('supportedChannels() for ToolsNewDemandNotification returns email and push', 
     expect($channels)->toBe([NotificationChannel::Email, NotificationChannel::Push]);
 });
 
-it('supportedChannels() for MarketplaceDemandTransmittedNotification returns only email', function (): void {
+it('supportedChannels() for MarketplaceDemandTransmittedNotification returns email and push', function (): void {
     $channels = NotificationType::MarketplaceDemandTransmittedNotification->supportedChannels();
 
-    expect($channels)->toBe([NotificationChannel::Email]);
+    expect($channels)->toBe([NotificationChannel::Email, NotificationChannel::Push]);
 });
 
-it('supportedChannels() for MarketplaceUserAssignmentNotification returns only email', function (): void {
+it('supportedChannels() for MarketplaceUserAssignmentNotification returns email and push', function (): void {
     $channels = NotificationType::MarketplaceUserAssignmentNotification->supportedChannels();
 
-    expect($channels)->toBe([NotificationChannel::Email]);
+    expect($channels)->toBe([NotificationChannel::Email, NotificationChannel::Push]);
 });
 
 it('supportedChannels() for MarketplaceSatisfactionSurveyNotification returns only email', function (): void {
@@ -85,16 +85,16 @@ it('supportedChannels() for ToolsNewChatMessageForProfessionalNotification retur
     expect($channels)->toBe([NotificationChannel::Email, NotificationChannel::Push]);
 });
 
-it('supportedChannels() for MarketplaceAssignationActivationNotification returns only email', function (): void {
+it('supportedChannels() for MarketplaceAssignationActivationNotification returns email and push', function (): void {
     $channels = NotificationType::MarketplaceAssignationActivationNotification->supportedChannels();
 
-    expect($channels)->toBe([NotificationChannel::Email]);
+    expect($channels)->toBe([NotificationChannel::Email, NotificationChannel::Push]);
 });
 
-it('supportedChannels() for MarketplaceNewChatMessageForCustomerNotification returns only email', function (): void {
+it('supportedChannels() for MarketplaceNewChatMessageForCustomerNotification returns email and push', function (): void {
     $channels = NotificationType::MarketplaceNewChatMessageForCustomerNotification->supportedChannels();
 
-    expect($channels)->toBe([NotificationChannel::Email]);
+    expect($channels)->toBe([NotificationChannel::Email, NotificationChannel::Push]);
 });
 
 it('supportedChannels() for ToolsNewDemandForProfessionalNotification returns email and push', function (): void {
@@ -145,3 +145,15 @@ it('supportedChannels() for each unpaid level type returns only email', function
     NotificationType::ToolsUnpaidLevel3Notification,
     NotificationType::ToolsUnpaidLevel4Notification,
 ]);
+
+it('supportedChannels() for MarketplaceDemandReceivedNotification returns email and push', function (): void {
+    $channels = NotificationType::MarketplaceDemandReceivedNotification->supportedChannels();
+
+    expect($channels)->toBe([NotificationChannel::Email, NotificationChannel::Push]);
+});
+
+it('supportedChannels() for MarketplaceUserReassignNotification returns email and push', function (): void {
+    $channels = NotificationType::MarketplaceUserReassignNotification->supportedChannels();
+
+    expect($channels)->toBe([NotificationChannel::Email, NotificationChannel::Push]);
+});

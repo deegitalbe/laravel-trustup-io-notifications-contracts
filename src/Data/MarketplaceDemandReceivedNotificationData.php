@@ -6,12 +6,15 @@ namespace Deegitalbe\TrustupIoNotificationsContracts\Data;
 
 use Deegitalbe\TrustupIoNotificationsContracts\Contracts\EmailCapable;
 use Deegitalbe\TrustupIoNotificationsContracts\Contracts\NotificationData;
+use Deegitalbe\TrustupIoNotificationsContracts\Contracts\PushCapable;
+use Deegitalbe\TrustupIoNotificationsContracts\Data\Concerns\RendersDemandPush;
 use Deegitalbe\TrustupIoNotificationsContracts\Data\Concerns\RendersEmail;
 use Deegitalbe\TrustupIoNotificationsContracts\Data\Concerns\SerializesFromConstructor;
 use Deegitalbe\TrustupIoNotificationsContracts\Enums\NotificationType;
 
-final readonly class MarketplaceDemandReceivedNotificationData implements EmailCapable, NotificationData
+final readonly class MarketplaceDemandReceivedNotificationData implements EmailCapable, NotificationData, PushCapable
 {
+    use RendersDemandPush;
     use RendersEmail;
     use SerializesFromConstructor;
 

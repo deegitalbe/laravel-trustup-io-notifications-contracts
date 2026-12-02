@@ -1,5 +1,18 @@
 # @deegitalbe/laravel-trustup-io-notifications-contracts
 
+## 3.20.0
+
+### Minor Changes
+
+- b374bde: Push the marketplace customer notifications the mobile app routes
+  
+  - Push the six marketplace customer notifications (demand received, demand transmitted, user reassign, assignation activation, user assignment, new chat message) to every live device of the customer, carrying only `demand_id` (plus `cometchat_group_guid` for chat) and no list placeholders in title or body. A customer without a device keeps email only.
+  - Add `PushCapable::pushDelivery()` with `PushDelivery` and `PushCategory`: chat goes under Messages and demand notifications under Requests, each replacing the previous push for the same conversation or demand and grouped on iOS. `RendersPush` defaults to no category, so Tools pushes are unchanged. Classes implementing `PushCapable` without `RendersPush` must add the method.
+  - Send categorised pushes at Android high priority on the channel set in `notifications.push.sources.<source>.categories`, and report a category with no configured channel while delivering on the default channel.
+  - Refuse a push source with empty credentials before calling Firebase, leaving the email unaffected.
+  - Review bump if necessary: the new `PushCapable` method breaks implementers that do not use `RendersPush`.
+  <!-- release-note: impact=product-visible linear=TDD-5586 -->
+
 ## 3.19.0
 
 ### Minor Changes

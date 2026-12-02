@@ -5,24 +5,19 @@ declare(strict_types=1);
 namespace Deegitalbe\TrustupIoNotificationsContracts\Data\Concerns;
 
 use Deegitalbe\TrustupIoNotificationsContracts\Data\PushContent;
+use Deegitalbe\TrustupIoNotificationsContracts\Data\PushDelivery;
 
-/**
- * Default PushCapable rendering. Like SMS, push has no provider-side template,
- * so title and body are translated service-side via __(). Keys default to
- * "notifications.{type}.push.{title,body}", the data payload and placeholders
- * to every constructor property.
- *
- * Override granularity: pushTitle()/pushBody() for the final text, pushData()
- * for the payload, pushTranslationKey() for the base key, and
- * pushTitleTranslationParams()/pushBodyTranslationParams() per output.
- *
- * Expects notificationType() and toArray() on the using class.
- */
+/** Push has no provider-side template, so title and body are translated service-side via __(). */
 trait RendersPush
 {
     public function toPush(): PushContent
     {
         return new PushContent($this->pushTitle(), $this->pushBody(), $this->pushData());
+    }
+
+    public function pushDelivery(): PushDelivery
+    {
+        return new PushDelivery;
     }
 
     protected function pushTitle(): string
@@ -49,12 +44,18 @@ trait RendersPush
     /** @return array<string, mixed> */
     protected function pushTitleTranslationParams(): array
     {
-        return $this->toArray();
+        return $this->pushPlaceholders();
     }
 
     /** @return array<string, mixed> */
     protected function pushBodyTranslationParams(): array
     {
-        return $this->toArray();
+        return $this->pushPlaceholders();
+    }
+
+    /** @return array<string, mixed> */
+    private function pushPlaceholders(): array
+    {
+        return array_filter($this->toArray(), fn (mixed $value): bool => ! is_array($value));
     }
 }

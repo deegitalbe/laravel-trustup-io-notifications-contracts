@@ -3,7 +3,9 @@
 declare(strict_types=1);
 
 use Deegitalbe\TrustupIoNotificationsContracts\Data\MarketplaceNewChatMessageForCustomerNotificationData;
+use Deegitalbe\TrustupIoNotificationsContracts\Data\PushDelivery;
 use Deegitalbe\TrustupIoNotificationsContracts\Enums\NotificationType;
+use Deegitalbe\TrustupIoNotificationsContracts\Enums\PushCategory;
 use Deegitalbe\TrustupIoNotificationsContracts\Exceptions\InvalidNotificationDataException;
 
 it('builds MarketplaceNewChatMessageForCustomerNotificationData from its fields', function (): void {
@@ -214,4 +216,49 @@ it('defaults conversation_url to null and keeps the other email variables when m
         ->toHaveKey('claim_token', 'tok_9f3ba71c')
         ->toHaveKey('preview_token', 'prv_4d2e8b10')
         ->toHaveKey('conversation_url', null);
+});
+
+it('pushes only the demand and conversation identifiers', function (): void {
+    $data = new MarketplaceNewChatMessageForCustomerNotificationData(
+        base_url: 'https://example.test',
+        demand_id: 4321,
+        locale: 'fr',
+        claim_token: 'tok_9f3ba71c',
+        cometchat_group_guid: 'cg_1a2b3c',
+        preview_token: 'prv_4d2e8b10',
+        rating_links: [['note' => 5, 'url' => 'https://example.test/rate/5']],
+    );
+
+    expect($data->toPush()->data)->toBe(['demand_id' => 4321, 'cometchat_group_guid' => 'cg_1a2b3c']);
+});
+
+it('pushes the demand identifier alone when there is no conversation identifier', function (): void {
+    $data = new MarketplaceNewChatMessageForCustomerNotificationData(
+        base_url: 'https://example.test',
+        demand_id: 4321,
+        locale: 'fr',
+    );
+
+    expect($data->toPush()->data)->toBe(['demand_id' => 4321]);
+});
+
+it('files the push under messages and keys it by conversation', function (): void {
+    $data = new MarketplaceNewChatMessageForCustomerNotificationData(
+        base_url: 'https://example.test',
+        demand_id: 4321,
+        locale: 'fr',
+        cometchat_group_guid: 'cg_1a2b3c',
+    );
+
+    expect($data->pushDelivery())->toEqual(new PushDelivery(PushCategory::Messages, 'chat:cg_1a2b3c', 'chat:cg_1a2b3c'));
+});
+
+it('keys the push by demand when there is no conversation identifier', function (): void {
+    $data = new MarketplaceNewChatMessageForCustomerNotificationData(
+        base_url: 'https://example.test',
+        demand_id: 4321,
+        locale: 'fr',
+    );
+
+    expect($data->pushDelivery())->toEqual(new PushDelivery(PushCategory::Messages, 'chat:demand:4321', 'chat:demand:4321'));
 });

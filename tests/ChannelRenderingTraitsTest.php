@@ -2,9 +2,11 @@
 
 declare(strict_types=1);
 
+use Deegitalbe\TrustupIoNotificationsContracts\Data\PushDelivery;
 use Deegitalbe\TrustupIoNotificationsContracts\Enums\EmailTemplateLocaleGranularity;
 use Deegitalbe\TrustupIoNotificationsContracts\Enums\NotificationType;
 use Deegitalbe\TrustupIoNotificationsContracts\Tests\Stubs\DefaultRenderingStub;
+use Deegitalbe\TrustupIoNotificationsContracts\Tests\Stubs\ListPropertyRenderingStub;
 use Deegitalbe\TrustupIoNotificationsContracts\Tests\Stubs\OverriddenRenderingStub;
 use Illuminate\Support\Facades\Lang;
 
@@ -65,4 +67,21 @@ it('allows overriding push title, body and data', function (): void {
     expect($push->title)->toBe('custom title')
         ->and($push->body)->toBe('custom body')
         ->and($push->data)->toBe(['custom' => true]);
+});
+
+it('leaves list properties out of the push title and body placeholders', function (): void {
+    $key = NotificationType::ToolsTestNotification->slug();
+    Lang::addLines([
+        "notifications.{$key}.push.title" => 'Push :title',
+        "notifications.{$key}.push.body" => 'Push :title :items',
+    ], 'en');
+
+    $push = (new ListPropertyRenderingStub('Hello', ['a', 'b']))->toPush();
+
+    expect($push->title)->toBe('Push Hello')
+        ->and($push->body)->toBe('Push Hello :items');
+});
+
+it('push delivery defaults to no category and no keys', function (): void {
+    expect((new DefaultRenderingStub('T', 'B'))->pushDelivery())->toEqual(new PushDelivery);
 });

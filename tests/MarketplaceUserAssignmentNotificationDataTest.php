@@ -3,7 +3,9 @@
 declare(strict_types=1);
 
 use Deegitalbe\TrustupIoNotificationsContracts\Data\MarketplaceUserAssignmentNotificationData;
+use Deegitalbe\TrustupIoNotificationsContracts\Data\PushDelivery;
 use Deegitalbe\TrustupIoNotificationsContracts\Enums\NotificationType;
+use Deegitalbe\TrustupIoNotificationsContracts\Enums\PushCategory;
 use Deegitalbe\TrustupIoNotificationsContracts\Exceptions\InvalidNotificationDataException;
 
 it('builds MarketplaceUserAssignmentNotificationData from its fields', function (): void {
@@ -178,4 +180,16 @@ it('carries preview_token to the email variables and tolerates older senders wit
     unset($legacyPayload['preview_token']);
 
     expect(MarketplaceUserAssignmentNotificationData::fromArray($legacyPayload)->preview_token)->toBeNull();
+});
+
+it('pushes only the demand identifier', function (): void {
+    $data = new MarketplaceUserAssignmentNotificationData(base_url: 'https://example.test', demand_id: 4321, professional_count: 2, claim_token: 'tok_9f3ba71c', preview_token: 'prv_4d2e8b10', pros: [['name' => 'Dupont', 'select_url' => 'https://example.test/select']]);
+
+    expect($data->toPush()->data)->toBe(['demand_id' => 4321]);
+});
+
+it('files the push under demands and keys it by kind and demand', function (): void {
+    $data = new MarketplaceUserAssignmentNotificationData(base_url: 'https://example.test', demand_id: 4321, professional_count: 2);
+
+    expect($data->pushDelivery())->toEqual(new PushDelivery(PushCategory::Demands, 'marketplace.user-assignment.notification:4321', 'demand:4321'));
 });
