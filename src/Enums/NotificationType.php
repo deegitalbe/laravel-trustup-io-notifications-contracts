@@ -21,6 +21,11 @@ use Deegitalbe\TrustupIoNotificationsContracts\Data\MarketplaceSatisfactionSurve
 use Deegitalbe\TrustupIoNotificationsContracts\Data\MarketplaceUnclaimedDemandReminderNotificationData;
 use Deegitalbe\TrustupIoNotificationsContracts\Data\MarketplaceUserAssignmentNotificationData;
 use Deegitalbe\TrustupIoNotificationsContracts\Data\MarketplaceUserReassignNotificationData;
+use Deegitalbe\TrustupIoNotificationsContracts\Data\T360InboundDemoCancelledNotificationData;
+use Deegitalbe\TrustupIoNotificationsContracts\Data\T360InboundDemoConfirmationNotificationData;
+use Deegitalbe\TrustupIoNotificationsContracts\Data\T360InboundDemoReminderNotificationData;
+use Deegitalbe\TrustupIoNotificationsContracts\Data\T360InboundDemoReminderSmsNotificationData;
+use Deegitalbe\TrustupIoNotificationsContracts\Data\T360InboundDemoRescheduledNotificationData;
 use Deegitalbe\TrustupIoNotificationsContracts\Data\T360OnboardingCancelledNotificationData;
 use Deegitalbe\TrustupIoNotificationsContracts\Data\T360OnboardingConfirmationNotificationData;
 use Deegitalbe\TrustupIoNotificationsContracts\Data\T360OnboardingInvitationNotificationData;
@@ -108,6 +113,12 @@ enum NotificationType: string
     case T360OnboardingCancelledNotification = 't360.onboarding-cancelled.notification';
     case T360OnboardingNoShowNotification = 't360.onboarding-no-show.notification';
 
+    case T360InboundDemoConfirmationNotification = 't360.inbound-demo-confirmation.notification';
+    case T360InboundDemoRescheduledNotification = 't360.inbound-demo-rescheduled.notification';
+    case T360InboundDemoCancelledNotification = 't360.inbound-demo-cancelled.notification';
+    case T360InboundDemoReminderNotification = 't360.inbound-demo-reminder.notification';
+    case T360InboundDemoReminderSmsNotification = 't360.inbound-demo-reminder-sms.notification';
+
     // Keep the tools. prefix: the slug must give back the existing 360 Postmark aliases; source() maps these to T360, not the prefix.
     case ToolsPaymentPlanConfirmationNotification = 'tools.payment-plan-confirmation.notification';
     case ToolsPaymentPlanInstallmentDueNotification = 'tools.payment-plan-installment-due.notification';
@@ -158,6 +169,11 @@ enum NotificationType: string
             self::T360OnboardingRescheduledNotification => T360OnboardingRescheduledNotificationData::class,
             self::T360OnboardingCancelledNotification => T360OnboardingCancelledNotificationData::class,
             self::T360OnboardingNoShowNotification => T360OnboardingNoShowNotificationData::class,
+            self::T360InboundDemoConfirmationNotification => T360InboundDemoConfirmationNotificationData::class,
+            self::T360InboundDemoRescheduledNotification => T360InboundDemoRescheduledNotificationData::class,
+            self::T360InboundDemoCancelledNotification => T360InboundDemoCancelledNotificationData::class,
+            self::T360InboundDemoReminderNotification => T360InboundDemoReminderNotificationData::class,
+            self::T360InboundDemoReminderSmsNotification => T360InboundDemoReminderSmsNotificationData::class,
             self::ToolsPaymentPlanConfirmationNotification => ToolsPaymentPlanConfirmationNotificationData::class,
             // PHPStan narrows $this to exactly this case once every other case is listed above, so it
             // flags this comparison as match.alwaysTrue; the `default => throw` arm is kept anyway as a
@@ -204,6 +220,11 @@ enum NotificationType: string
             self::T360OnboardingRescheduledNotification => Source::T360,
             self::T360OnboardingCancelledNotification => Source::T360,
             self::T360OnboardingNoShowNotification => Source::T360,
+            self::T360InboundDemoConfirmationNotification => Source::T360,
+            self::T360InboundDemoRescheduledNotification => Source::T360,
+            self::T360InboundDemoCancelledNotification => Source::T360,
+            self::T360InboundDemoReminderNotification => Source::T360,
+            self::T360InboundDemoReminderSmsNotification => Source::T360,
             self::ToolsPaymentPlanConfirmationNotification => Source::T360,
             // Same match.alwaysTrue reasoning as in dataClass() above: PHPStan considers this last
             // case redundant, but the `default => throw` safety net justifies keeping it explicit.

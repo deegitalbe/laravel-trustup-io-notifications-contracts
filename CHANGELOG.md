@@ -1,5 +1,16 @@
 # @deegitalbe/laravel-trustup-io-notifications-contracts
 
+## 3.21.0
+
+### Minor Changes
+
+- ba0dd46: Send the inbound demo emails and SMS reminder 360 writes for Trustup Pro leads
+  
+  - Add the four `t360.inbound-demo-*.notification` email types (confirmation, rescheduled, cancelled, reminder): `demo_message_id`, `subject`, `html_body` and `text_body`, rendered by 360, sent through the generic pass-through template `t360-inbound-demo-notification-{fr,nl,de,en}` by the onboarding role under the name Trustup Pro.
+  - Add the SMS only `t360.inbound-demo-reminder-sms.notification` type: `demo_message_id` and `text_body`, sent as is, with no service-side translation.
+  - Open the SMS channel for the `t360` source on its own Vonage application (`T360_VONAGE_*`, sender `TrustupPro` by default) and its signed Vonage status webhook.
+  <!-- release-note: impact=product-visible linear=TDD-8171 -->
+
 ## 3.20.0
 
 ### Minor Changes
