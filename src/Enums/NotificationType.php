@@ -33,6 +33,7 @@ use Deegitalbe\TrustupIoNotificationsContracts\Data\T360OnboardingConfirmationNo
 use Deegitalbe\TrustupIoNotificationsContracts\Data\T360OnboardingInvitationNotificationData;
 use Deegitalbe\TrustupIoNotificationsContracts\Data\T360OnboardingNoShowNotificationData;
 use Deegitalbe\TrustupIoNotificationsContracts\Data\T360OnboardingReminderNotificationData;
+use Deegitalbe\TrustupIoNotificationsContracts\Data\T360OnboardingReminderSmsNotificationData;
 use Deegitalbe\TrustupIoNotificationsContracts\Data\T360OnboardingRescheduledNotificationData;
 use Deegitalbe\TrustupIoNotificationsContracts\Data\ToolsFullLocaleTestNotificationData;
 use Deegitalbe\TrustupIoNotificationsContracts\Data\ToolsNewChatMessageForProfessionalNotificationData;
@@ -116,6 +117,7 @@ enum NotificationType: string
     case T360OnboardingRescheduledNotification = 't360.onboarding-rescheduled.notification';
     case T360OnboardingCancelledNotification = 't360.onboarding-cancelled.notification';
     case T360OnboardingNoShowNotification = 't360.onboarding-no-show.notification';
+    case T360OnboardingReminderSmsNotification = 't360.onboarding-reminder-sms.notification';
 
     case T360InboundDemoConfirmationNotification = 't360.inbound-demo-confirmation.notification';
     case T360InboundDemoRescheduledNotification = 't360.inbound-demo-rescheduled.notification';
@@ -174,6 +176,7 @@ enum NotificationType: string
             self::T360OnboardingRescheduledNotification => T360OnboardingRescheduledNotificationData::class,
             self::T360OnboardingCancelledNotification => T360OnboardingCancelledNotificationData::class,
             self::T360OnboardingNoShowNotification => T360OnboardingNoShowNotificationData::class,
+            self::T360OnboardingReminderSmsNotification => T360OnboardingReminderSmsNotificationData::class,
             self::T360InboundDemoConfirmationNotification => T360InboundDemoConfirmationNotificationData::class,
             self::T360InboundDemoRescheduledNotification => T360InboundDemoRescheduledNotificationData::class,
             self::T360InboundDemoCancelledNotification => T360InboundDemoCancelledNotificationData::class,
@@ -226,6 +229,7 @@ enum NotificationType: string
             self::T360OnboardingRescheduledNotification => Source::T360,
             self::T360OnboardingCancelledNotification => Source::T360,
             self::T360OnboardingNoShowNotification => Source::T360,
+            self::T360OnboardingReminderSmsNotification => Source::T360,
             self::T360InboundDemoConfirmationNotification => Source::T360,
             self::T360InboundDemoRescheduledNotification => Source::T360,
             self::T360InboundDemoCancelledNotification => Source::T360,

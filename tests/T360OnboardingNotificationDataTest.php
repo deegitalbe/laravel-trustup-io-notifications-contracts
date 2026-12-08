@@ -2,12 +2,14 @@
 
 declare(strict_types=1);
 
+use Deegitalbe\TrustupIoNotificationsContracts\Contracts\EmailCapable;
 use Deegitalbe\TrustupIoNotificationsContracts\Data\EmailSender;
 use Deegitalbe\TrustupIoNotificationsContracts\Data\T360OnboardingCancelledNotificationData;
 use Deegitalbe\TrustupIoNotificationsContracts\Data\T360OnboardingConfirmationNotificationData;
 use Deegitalbe\TrustupIoNotificationsContracts\Data\T360OnboardingInvitationNotificationData;
 use Deegitalbe\TrustupIoNotificationsContracts\Data\T360OnboardingNoShowNotificationData;
 use Deegitalbe\TrustupIoNotificationsContracts\Data\T360OnboardingReminderNotificationData;
+use Deegitalbe\TrustupIoNotificationsContracts\Data\T360OnboardingReminderSmsNotificationData;
 use Deegitalbe\TrustupIoNotificationsContracts\Data\T360OnboardingRescheduledNotificationData;
 use Deegitalbe\TrustupIoNotificationsContracts\Enums\EmailTemplateLocaleGranularity;
 use Deegitalbe\TrustupIoNotificationsContracts\Enums\NotificationChannel;
@@ -89,3 +91,56 @@ it('belongs to the t360 source', function (NotificationType $type): void {
     expect($type->source())->toBe(Source::T360)
         ->and(NotificationType::forSource(Source::T360))->toContain($type);
 })->with('t360 onboarding types');
+
+/**
+ * @param  array<string, mixed>  $data
+ * @return array<string, mixed>
+ */
+function t360OnboardingSmsRequest(array $data): array
+{
+    return [
+        'type' => NotificationType::T360OnboardingReminderSmsNotification->value,
+        'recipient' => ['identified' => false, 'email' => null, 'phone' => '+32470000000', 'device_tokens' => [], 'locale' => 'nl-BE', 'source' => 't360'],
+        'data' => $data,
+        'channels' => [NotificationChannel::Sms->value],
+    ];
+}
+
+it('declares the onboarding SMS reminder as an SMS only t360 type', function (): void {
+    $type = NotificationType::T360OnboardingReminderSmsNotification;
+
+    expect($type->value)->toBe('t360.onboarding-reminder-sms.notification')
+        ->and($type->dataClass())->toBe(T360OnboardingReminderSmsNotificationData::class)
+        ->and($type->supportedChannels())->toBe([NotificationChannel::Sms])
+        ->and($type->source())->toBe(Source::T360)
+        ->and(NotificationType::forSource(Source::T360))->toContain($type)
+        ->and(is_a($type->dataClass(), EmailCapable::class, true))->toBeFalse();
+});
+
+it('builds the onboarding SMS reminder from a request addressed to a phone number', function (): void {
+    $data = ['onboarding_email_id' => 'email-uuid', 'text_body' => 'Trustup Pro : votre onboarding est demain à 10:00.'];
+
+    $payload = RequestPayload::fromArray(t360OnboardingSmsRequest($data));
+
+    expect($payload->data)->toBeInstanceOf(T360OnboardingReminderSmsNotificationData::class)
+        ->and($payload->data->toArray())->toBe($data);
+});
+
+it('sends the onboarding SMS text 360 wrote as is', function (): void {
+    $data = new T360OnboardingReminderSmsNotificationData('email-uuid', 'Trustup Pro: uw onboarding is morgen om 10:00.');
+
+    expect($data->toSms()->body)->toBe('Trustup Pro: uw onboarding is morgen om 10:00.');
+});
+
+it('refuses an onboarding SMS reminder with an empty text', function (): void {
+    expect(fn () => new T360OnboardingReminderSmsNotificationData('email-uuid', '')->toSms())
+        ->toThrow(InvalidNotificationDataException::class);
+});
+
+it('refuses an onboarding SMS reminder request missing a required field', function (string $key): void {
+    $data = ['onboarding_email_id' => 'email-uuid', 'text_body' => 'Rappel'];
+    unset($data[$key]);
+
+    expect(fn () => RequestPayload::fromArray(t360OnboardingSmsRequest($data)))
+        ->toThrow(InvalidNotificationDataException::class);
+})->with(['onboarding_email_id', 'text_body']);

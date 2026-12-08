@@ -43,6 +43,7 @@ it('every NotificationType data class returns its own notificationType without e
         NotificationType::T360OnboardingRescheduledNotification => ['email-uuid', 'Sujet', '<p>Bonjour</p>', 'Bonjour'],
         NotificationType::T360OnboardingCancelledNotification => ['email-uuid', 'Sujet', '<p>Bonjour</p>', 'Bonjour'],
         NotificationType::T360OnboardingNoShowNotification => ['email-uuid', 'Sujet', '<p>Bonjour</p>', 'Bonjour'],
+        NotificationType::T360OnboardingReminderSmsNotification => ['email-uuid', 'Rappel'],
         NotificationType::T360InboundDemoConfirmationNotification => ['message-uuid', 'Sujet', '<p>Bonjour</p>', 'Bonjour'],
         NotificationType::T360InboundDemoRescheduledNotification => ['message-uuid', 'Sujet', '<p>Bonjour</p>', 'Bonjour'],
         NotificationType::T360InboundDemoCancelledNotification => ['message-uuid', 'Sujet', '<p>Bonjour</p>', 'Bonjour'],

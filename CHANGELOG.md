@@ -1,5 +1,14 @@
 # @deegitalbe/laravel-trustup-io-notifications-contracts
 
+## 3.23.0
+
+### Minor Changes
+
+- 7978515: Send the SMS reminder 360 writes before a Trustup Pro onboarding call
+  
+  - Add the SMS only `t360.onboarding-reminder-sms.notification` type: `onboarding_email_id` and `text_body`, sent as is on the `t360` Vonage application, with no service-side translation. `onboarding_email_id` comes back in the status and engagement data, like the onboarding emails.
+  <!-- release-note: impact=product-visible linear=TDD-8366 -->
+
 ## 3.22.0
 
 ### Minor Changes
