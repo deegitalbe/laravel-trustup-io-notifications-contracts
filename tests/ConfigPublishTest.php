@@ -15,3 +15,7 @@ it('publishes the contracts config to the host app', function (): void {
     $target = array_values($paths)[0];
     expect($target)->toEndWith('config/trustup-io-notifications-contracts.php');
 });
+
+it('defaults the inbound topic to notifications.inbound', function (): void {
+    expect(config('trustup-io-notifications-contracts.topics.inbound'))->toBe('notifications.inbound');
+});

@@ -2,16 +2,21 @@
 
 declare(strict_types=1);
 
+use Deegitalbe\TrustupIoNotificationsContracts\Data\MarketplaceProWhatsAppNotificationData;
 use Deegitalbe\TrustupIoNotificationsContracts\Data\T360OnboardingConfirmationNotificationData;
 use Deegitalbe\TrustupIoNotificationsContracts\Data\T360OnboardingInvitationNotificationData;
 use Deegitalbe\TrustupIoNotificationsContracts\Data\ToolsPaymentPlanInstallmentDueNotificationData;
+use Deegitalbe\TrustupIoNotificationsContracts\Data\WhatsApp\WhatsAppTemplateMessage;
 use Deegitalbe\TrustupIoNotificationsContracts\Engagement\EngagementPayload;
 use Deegitalbe\TrustupIoNotificationsContracts\Enums\ChannelEventKind;
 use Deegitalbe\TrustupIoNotificationsContracts\Enums\EventDirection;
 use Deegitalbe\TrustupIoNotificationsContracts\Enums\NotificationChannel;
 use Deegitalbe\TrustupIoNotificationsContracts\Enums\NotificationStatus;
 use Deegitalbe\TrustupIoNotificationsContracts\Enums\NotificationType;
+use Deegitalbe\TrustupIoNotificationsContracts\Enums\Source;
 use Deegitalbe\TrustupIoNotificationsContracts\Envelope;
+use Deegitalbe\TrustupIoNotificationsContracts\Inbound\InboundPayload;
+use Deegitalbe\TrustupIoNotificationsContracts\Inbound\InboundReplyReference;
 use Deegitalbe\TrustupIoNotificationsContracts\Serialization\EnvelopeSerializer;
 use Deegitalbe\TrustupIoNotificationsContracts\Status\StatusPayload;
 
@@ -92,6 +97,42 @@ dataset('golden envelopes', [
                 sendEventId: '4096',
                 occurredAt: '2026-11-18T10:02:11Z',
                 providerMessageId: '0a129aee-e1cd-480d-b08d-4f48548ff48d',
+            ),
+        ),
+    ],
+    'inbound quick reply' => [
+        'inbound-quick-reply.json',
+        fn (): Envelope => new Envelope(
+            version: Envelope::CURRENT_VERSION,
+            direction: EventDirection::Inbound,
+            payload: new InboundPayload(
+                source: Source::Marketplace,
+                channel: NotificationChannel::WhatsApp,
+                providerMessageId: 'wamid.HBgLMzI0NzAwMDAwMDAVAgASGBQzQUYwQjQ1QzkyRDA2RTNBNUYzNAA=',
+                from: '32470000000',
+                receivedAt: '2026-12-07T09:12:00+00:00',
+                profileName: 'Jean Dupont',
+                inReplyTo: new InboundReplyReference(
+                    sendId: '01JD7ZK3M4N5P6Q7R8S9T0V1W2',
+                    eventId: '6f1d2c3b-4a5e-4d0e-9a51-0b8f5c1e2f4a',
+                    providerMessageId: 'wamid.HBgLMzI0NzAwMDAwMDAVAgARGBI5QTNDQTVCM0Q0Q0Q2RTY3RTcA',
+                    type: NotificationType::MarketplaceProWhatsAppNotification,
+                    data: new MarketplaceProWhatsAppNotificationData(
+                        reference: '9b2f6c1e-3d4a-4f7b-9c1d-2e5f6a7b8c9d',
+                        demand_id: 1234,
+                        demand_professional_id: 5678,
+                        purpose: 'new_demand',
+                        message: new WhatsAppTemplateMessage(name: 'new_demand', language: 'fr', header_image_url: null, body_parameters: ['Jean'], buttons: []),
+                    ),
+                ),
+                raw: [
+                    'from' => '32470000000',
+                    'id' => 'wamid.HBgLMzI0NzAwMDAwMDAVAgASGBQzQUYwQjQ1QzkyRDA2RTNBNUYzNAA=',
+                    'timestamp' => '1796634720',
+                    'type' => 'button',
+                    'context' => ['from' => '3228000000', 'id' => 'wamid.HBgLMzI0NzAwMDAwMDAVAgARGBI5QTNDQTVCM0Q0Q0Q2RTY3RTcA'],
+                    'button' => ['payload' => 'dp:5678:interested', 'text' => 'Intéressé'],
+                ],
             ),
         ),
     ],

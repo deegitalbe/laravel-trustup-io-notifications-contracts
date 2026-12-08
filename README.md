@@ -18,7 +18,7 @@ This package holds no transport logic. It defines **what** a notification is and
 | Automatic array serialization | `SerializesFromConstructor` |
 | The registry of notification types | `Enums\NotificationType` |
 | The recipient of a notification | `Request\Recipient` |
-| The wire envelope | `Envelope`, `Request\RequestPayload`, `Status\StatusPayload`, `Engagement\EngagementPayload` |
+| The wire envelope | `Envelope`, `Request\RequestPayload`, `Status\StatusPayload`, `Engagement\EngagementPayload`, `Inbound\InboundPayload`, `Inbound\InboundReplyReference` |
 
 Most consumers only ever touch **data classes** (to send) and **payloads** (to read feedback). The rest is machinery.
 
@@ -298,7 +298,7 @@ An identified recipient serialized without a source (the deferred case) must hav
 
 You rarely build these directly (the client package does), but you read `StatusPayload` / `EngagementPayload` when handling feedback.
 
-- `Envelope` — wire wrapper. `CURRENT_VERSION = 1`, a `direction` (`request` / `status` / `engagement`) and the matching payload.
+- `Envelope` — wire wrapper. `CURRENT_VERSION = 1`, a `direction` (`request` / `status` / `engagement` / `inbound`) and the matching payload.
 - `RequestPayload` — `type`, `recipient`, `data`, `channels` (`null` = all supported, or a non-empty list; `[]` is rejected), `attachments` (optional list of `Attachment`, absent on the wire means empty, so current senders change nothing).
 - `Attachment` — a file carried by any request, forwarded as is. Wire keys are snake_case:
   ```json
@@ -334,6 +334,17 @@ You rarely build these directly (the client package does), but you read `StatusP
   public ?string $occurredAt;            // ISO 8601
   public ?string $providerMessageId;     // same meaning as on StatusPayload
   ```
+- `InboundPayload` (direction `inbound`, topic `topics.inbound`): a message a recipient sent to a source's WhatsApp number, relayed unaltered:
+  ```php
+  public Source $source;
+  public NotificationChannel $channel;   // whatsapp
+  public string $providerMessageId;      // idempotency key, a message can arrive twice
+  public string $from;
+  public string $receivedAt;             // ISO 8601
+  public ?string $profileName;
+  public ?InboundReplyReference $inReplyTo; // sendId, eventId, providerMessageId, type, data of the send it answers
+  public array $raw;                     // the provider's message object, never altered
+  ```
 
 ### Correlation fields
 
@@ -350,7 +361,7 @@ You rarely build these directly (the client package does), but you read `StatusP
 - The fields are backward compatible: a message produced before they existed still decodes, with the fields set to `null`.
 - The fields are generic and never name a source application. Application specific identifiers stay in `data`.
 - `data` echoes the request data without `html_body` and `text_body`: the sender already holds them. Decoding gives them back as empty strings.
-- Reference messages live in `golden/` (`status-sent.json`, `status-bounced.json`, `engagement-clicked.json`); `GoldenJsonTest` keeps them in step with the code.
+- Reference messages live in `golden/` (`status-sent.json`, `status-bounced.json`, `engagement-clicked.json`, `inbound-quick-reply.json`); `GoldenJsonTest` keeps them in step with the code.
 - The service publishes one status message per stored channel event, even when the event does not change the canonical status (a spam complaint after a bounce, a second `delivered`). Use `send_event_id` to deduplicate.
 
 ## Locale helpers

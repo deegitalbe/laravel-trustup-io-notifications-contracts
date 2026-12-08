@@ -21,9 +21,14 @@ it('SenderRole enum has the onboarding case', function (): void {
     expect(SenderRole::Onboarding->value)->toBe('onboarding');
 });
 
-it('NotificationChannel enum has Email, Sms and Push cases', function (NotificationChannel $channel): void {
-    expect($channel->value)->toBeIn(['email', 'sms', 'push']);
+it('NotificationChannel enum has Email, Sms, Push and WhatsApp cases', function (NotificationChannel $channel): void {
+    expect($channel->value)->toBeIn(['email', 'sms', 'push', 'whatsapp']);
 })->with(NotificationChannel::cases());
+
+it('NotificationChannel enum has the whatsapp case', function (): void {
+    expect(NotificationChannel::WhatsApp->value)->toBe('whatsapp');
+    expect(NotificationChannel::from('whatsapp'))->toBe(NotificationChannel::WhatsApp);
+});
 
 it('Source::from throws ValueError for unknown source value', function (): void {
     expect(fn () => Source::from('unknown'))->toThrow(ValueError::class);

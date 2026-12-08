@@ -157,3 +157,7 @@ it('supportedChannels() for MarketplaceUserReassignNotification returns email an
 
     expect($channels)->toBe([NotificationChannel::Email, NotificationChannel::Push]);
 });
+
+it('supportedChannels() for MarketplaceProWhatsAppNotification returns only whatsapp', function (): void {
+    expect(NotificationType::MarketplaceProWhatsAppNotification->supportedChannels())->toBe([NotificationChannel::WhatsApp]);
+});

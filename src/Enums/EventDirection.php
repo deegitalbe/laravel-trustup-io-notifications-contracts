@@ -9,4 +9,5 @@ enum EventDirection: string
     case Request = 'request';
     case Status = 'status';
     case Engagement = 'engagement';
+    case Inbound = 'inbound';
 }

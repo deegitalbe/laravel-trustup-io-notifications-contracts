@@ -1,0 +1,47 @@
+{
+    "version": 1,
+    "direction": "inbound",
+    "event_id": null,
+    "payload": {
+        "source": "marketplace",
+        "channel": "whatsapp",
+        "provider_message_id": "wamid.HBgLMzI0NzAwMDAwMDAVAgASGBQzQUYwQjQ1QzkyRDA2RTNBNUYzNAA=",
+        "from": "32470000000",
+        "received_at": "2026-12-07T09:12:00+00:00",
+        "profile_name": "Jean Dupont",
+        "in_reply_to": {
+            "send_id": "01JD7ZK3M4N5P6Q7R8S9T0V1W2",
+            "event_id": "6f1d2c3b-4a5e-4d0e-9a51-0b8f5c1e2f4a",
+            "provider_message_id": "wamid.HBgLMzI0NzAwMDAwMDAVAgARGBI5QTNDQTVCM0Q0Q0Q2RTY3RTcA",
+            "type": "marketplace.pro-whatsapp.notification",
+            "data": {
+                "reference": "9b2f6c1e-3d4a-4f7b-9c1d-2e5f6a7b8c9d",
+                "demand_id": 1234,
+                "demand_professional_id": 5678,
+                "purpose": "new_demand",
+                "message": {
+                    "kind": "template",
+                    "name": "new_demand",
+                    "language": "fr",
+                    "header_image_url": null,
+                    "body_parameters": ["Jean"],
+                    "buttons": []
+                }
+            }
+        },
+        "raw": {
+            "from": "32470000000",
+            "id": "wamid.HBgLMzI0NzAwMDAwMDAVAgASGBQzQUYwQjQ1QzkyRDA2RTNBNUYzNAA=",
+            "timestamp": "1796634720",
+            "type": "button",
+            "context": {
+                "from": "3228000000",
+                "id": "wamid.HBgLMzI0NzAwMDAwMDAVAgARGBI5QTNDQTVCM0Q0Q0Q2RTY3RTcA"
+            },
+            "button": {
+                "payload": "dp:5678:interested",
+                "text": "Intéressé"
+            }
+        }
+    }
+}

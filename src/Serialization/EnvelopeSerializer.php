@@ -8,6 +8,7 @@ use Deegitalbe\TrustupIoNotificationsContracts\Engagement\EngagementPayload;
 use Deegitalbe\TrustupIoNotificationsContracts\Enums\EventDirection;
 use Deegitalbe\TrustupIoNotificationsContracts\Envelope;
 use Deegitalbe\TrustupIoNotificationsContracts\Exceptions\InvalidEnvelopeException;
+use Deegitalbe\TrustupIoNotificationsContracts\Inbound\InboundPayload;
 use Deegitalbe\TrustupIoNotificationsContracts\Request\RequestPayload;
 use Deegitalbe\TrustupIoNotificationsContracts\Status\StatusPayload;
 
@@ -38,7 +39,7 @@ class EnvelopeSerializer
         $direction = EventDirection::tryFrom((string) ($data['direction'] ?? ''));
 
         if ($direction === null) {
-            throw new InvalidEnvelopeException("Envelope direction [{$data['direction']}] is not a valid EventDirection. Must be one of: request, status, engagement.");
+            throw new InvalidEnvelopeException("Envelope direction [{$data['direction']}] is not a valid EventDirection. Must be one of: request, status, engagement, inbound.");
         }
 
         $version = (int) $data['version'];
@@ -48,6 +49,7 @@ class EnvelopeSerializer
             EventDirection::Request => RequestPayload::fromArray($payload),
             EventDirection::Status => StatusPayload::fromArray($payload),
             EventDirection::Engagement => EngagementPayload::fromArray($payload),
+            EventDirection::Inbound => InboundPayload::fromArray($payload),
         };
 
         $eventId = isset($data['event_id']) ? (string) $data['event_id'] : null;

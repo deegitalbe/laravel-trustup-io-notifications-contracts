@@ -7,6 +7,7 @@ namespace Deegitalbe\TrustupIoNotificationsContracts\Enums;
 use Deegitalbe\TrustupIoNotificationsContracts\Contracts\EmailCapable;
 use Deegitalbe\TrustupIoNotificationsContracts\Contracts\PushCapable;
 use Deegitalbe\TrustupIoNotificationsContracts\Contracts\SmsCapable;
+use Deegitalbe\TrustupIoNotificationsContracts\Contracts\WhatsAppCapable;
 use Deegitalbe\TrustupIoNotificationsContracts\Data\MarketplaceAssignationActivationNotificationData;
 use Deegitalbe\TrustupIoNotificationsContracts\Data\MarketplaceAssignedProsReminderNotificationData;
 use Deegitalbe\TrustupIoNotificationsContracts\Data\MarketplaceDemandReceivedNotificationData;
@@ -16,6 +17,7 @@ use Deegitalbe\TrustupIoNotificationsContracts\Data\MarketplaceNewInterestedPros
 use Deegitalbe\TrustupIoNotificationsContracts\Data\MarketplacePlatformFeedbackNotificationData;
 use Deegitalbe\TrustupIoNotificationsContracts\Data\MarketplacePlatformFeedbackReminderNotificationData;
 use Deegitalbe\TrustupIoNotificationsContracts\Data\MarketplaceProfileReviewReminderNotificationData;
+use Deegitalbe\TrustupIoNotificationsContracts\Data\MarketplaceProWhatsAppNotificationData;
 use Deegitalbe\TrustupIoNotificationsContracts\Data\MarketplaceReviewRequestNotificationData;
 use Deegitalbe\TrustupIoNotificationsContracts\Data\MarketplaceSatisfactionSurveyNotificationData;
 use Deegitalbe\TrustupIoNotificationsContracts\Data\MarketplaceUnclaimedDemandReminderNotificationData;
@@ -101,6 +103,8 @@ enum NotificationType: string
 
     case MarketplaceProfileReviewReminderNotification = 'marketplace.profile-review-reminder.notification';
 
+    case MarketplaceProWhatsAppNotification = 'marketplace.pro-whatsapp.notification';
+
     case ToolsUnpaidLevel1Notification = 'tools.unpaid-level-1.notification';
     case ToolsUnpaidLevel2Notification = 'tools.unpaid-level-2.notification';
     case ToolsUnpaidLevel3Notification = 'tools.unpaid-level-3.notification';
@@ -159,6 +163,7 @@ enum NotificationType: string
             self::MarketplacePlatformFeedbackNotification => MarketplacePlatformFeedbackNotificationData::class,
             self::MarketplacePlatformFeedbackReminderNotification => MarketplacePlatformFeedbackReminderNotificationData::class,
             self::MarketplaceProfileReviewReminderNotification => MarketplaceProfileReviewReminderNotificationData::class,
+            self::MarketplaceProWhatsAppNotification => MarketplaceProWhatsAppNotificationData::class,
             self::ToolsUnpaidLevel1Notification => ToolsUnpaidLevel1NotificationData::class,
             self::ToolsUnpaidLevel2Notification => ToolsUnpaidLevel2NotificationData::class,
             self::ToolsUnpaidLevel3Notification => ToolsUnpaidLevel3NotificationData::class,
@@ -210,6 +215,7 @@ enum NotificationType: string
             self::MarketplacePlatformFeedbackNotification => Source::Marketplace,
             self::MarketplacePlatformFeedbackReminderNotification => Source::Marketplace,
             self::MarketplaceProfileReviewReminderNotification => Source::Marketplace,
+            self::MarketplaceProWhatsAppNotification => Source::Marketplace,
             self::ToolsUnpaidLevel1Notification => Source::Tools,
             self::ToolsUnpaidLevel2Notification => Source::Tools,
             self::ToolsUnpaidLevel3Notification => Source::Tools,
@@ -249,6 +255,10 @@ enum NotificationType: string
 
         if (is_a($dataClass, PushCapable::class, true)) {
             $channels[] = NotificationChannel::Push;
+        }
+
+        if (is_a($dataClass, WhatsAppCapable::class, true)) {
+            $channels[] = NotificationChannel::WhatsApp;
         }
 
         return $channels;

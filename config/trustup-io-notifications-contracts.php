@@ -21,6 +21,7 @@ return [
         'request' => env('TRUSTUP_IO_NOTIFICATIONS_TOPIC_REQUEST', 'notifications.request'),
         'status' => env('TRUSTUP_IO_NOTIFICATIONS_TOPIC_STATUS', 'notifications.status'),
         'engagement' => env('TRUSTUP_IO_NOTIFICATIONS_TOPIC_ENGAGEMENT', 'notifications.engagement'),
+        'inbound' => env('TRUSTUP_IO_NOTIFICATIONS_TOPIC_INBOUND', 'notifications.inbound'),
         'dlq' => env('TRUSTUP_IO_NOTIFICATIONS_TOPIC_DLQ', 'notifications.dlq'),
     ],
 ];

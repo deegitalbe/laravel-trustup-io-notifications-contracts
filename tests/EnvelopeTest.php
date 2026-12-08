@@ -82,3 +82,14 @@ it('throws InvalidEnvelopeException when required keys are missing', function ()
     expect(fn () => (new EnvelopeSerializer)->decode($data))
         ->toThrow(InvalidEnvelopeException::class);
 });
+
+it('names inbound among the valid directions when the direction is unknown', function (): void {
+    $data = [
+        'version' => Envelope::CURRENT_VERSION,
+        'direction' => 'sideways',
+        'payload' => [],
+    ];
+
+    expect(fn () => (new EnvelopeSerializer)->decode($data))
+        ->toThrow(InvalidEnvelopeException::class, 'Must be one of: request, status, engagement, inbound.');
+});
